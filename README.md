@@ -17,6 +17,10 @@ Top 5 cryptocurrencies by market cap (USD)
 Source: CoinGecko · 12/12/2026, 5:28:34 PM
 ```
 
+## New to the team?
+
+Start with the [onboarding guide](ONBOARDING.md). It covers how the team uses Claude Code, a setup checklist and team tips. For a guided walkthrough, open [this link](https://claude.ai/claude-code/onboard/cSrrmG2Z6HYl) in Claude Code, or paste `ONBOARDING.md` into a Claude Code session.
+
 ## Features
 
 - Shows each coin's rank, name, current price in USD and 24-hour price change.
