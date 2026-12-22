@@ -59,6 +59,82 @@ const LIMIT = 5;
 | Rendering  | `renderTable()` sizes each column to its contents and draws the table |
 | Main       | Runs everything and handles errors |
 
+## Working with Git and GitHub
+
+A quick guide to getting the code, making changes and publishing them.
+
+### One-time setup
+
+1. Install Git. On a Mac, run `git --version`, and macOS will offer to install it if it's missing. On other systems, use [git-scm.com](https://git-scm.com/downloads).
+2. Tell Git who you are. This name and email are attached to your commits:
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   ```
+3. Set up sign-in to GitHub. GitHub doesn't accept your account password for `git push`. Use one of these instead:
+   - **GitHub CLI (easiest):** install it (`brew install gh` on a Mac), then run `gh auth login` and follow the prompts.
+   - **Personal access token:** create one at [github.com/settings/tokens](https://github.com/settings/tokens). Choose **Generate new token (classic)**, tick the **repo** scope and copy the token. GitHub only shows it once. When `git push` asks for a password, paste the token.
+
+   To find that page through the menus: click your profile picture (top right) → **Settings** → scroll to the bottom of the left sidebar → **Developer settings** → **Personal access tokens** → **Tokens (classic)**.
+
+### Get a copy of the code
+
+```bash
+git clone https://github.com/angelz2025/coin-cli.git
+cd coin-cli
+```
+
+### Everyday workflow
+
+```bash
+git pull                              # get the latest changes from GitHub
+# ...edit files...
+git status                            # see which files changed
+git diff                              # see exactly what changed
+git add .                             # stage all changes (or: git add index.js)
+git commit -m "Describe your change"  # save a snapshot locally
+git push                              # upload your commits to GitHub
+```
+
+`git log --oneline` lists past commits.
+
+### Working on a branch
+
+Branches let you try a change without touching `main`:
+
+```bash
+git switch -c my-feature           # create a new branch and switch to it
+# ...edit, add, commit...
+git push -u origin my-feature      # publish the branch to GitHub
+```
+
+Then open a pull request on GitHub to merge it into `main`. You can also merge it locally with `git switch main && git merge my-feature && git push`.
+
+### Publishing a new project to GitHub
+
+This is how this repository was first published:
+
+1. Create an empty repository at [github.com/new](https://github.com/new). Don't add a README, `.gitignore` or license, so the repository starts empty.
+2. In the project folder, run:
+   ```bash
+   git init
+   git add .
+   git commit -m "First commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+   git push -u origin main
+   ```
+
+### Troubleshooting
+
+| Error | Fix |
+|-------|-----|
+| `Password authentication is not supported` or `Invalid username or token` | Use a personal access token or `gh auth login` (see setup above). If an old password is saved on a Mac, clear it: `printf "protocol=https\nhost=github.com\n\n" \| git credential-osxkeychain erase`, then push again. |
+| `remote origin already exists` | The remote is already set up, so skip `git remote add` and just run `git push`. Check it with `git remote -v`. |
+| `Repository not found` | Check that the repository exists on GitHub and that the URL in `git remote -v` is spelled correctly. |
+| `rejected ... fetch first` or `non-fast-forward` | GitHub has commits you don't have yet. Run `git pull`, fix any conflicts, then `git push`. |
+| `not a git repository` | You're not in the project folder, or `git init` hasn't been run there. |
+
 ## How this was developed
 
 This project was written with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant for the terminal, using the Claude Opus 5.5 model.
@@ -75,7 +151,8 @@ The script was created from this single prompt:
 2. **Wrote `index.js`.** It wrote the script in the sections described above, using CoinGecko's free `/coins/markets` endpoint sorted by market cap.
 3. **Tested it.** It ran `node index.js` against the live API to confirm the table printed correctly.
 4. **Fixed a problem found in testing.** The test run showed raw color codes (like `[32m`) in the output, because the output was being captured instead of shown in a terminal. Claude Code added a check so colors are only used in a real terminal, and also respects the `NO_COLOR` convention. It then ran the script again to confirm the output was clean.
-5. **Published it.** The code was committed and pushed to this GitHub repository.
+5. **Published it.** The code was committed and pushed to this GitHub repository. The first push failed with a GitHub sign-in error, which was fixed by using a personal access token. That's where the Git guide above comes from.
+6. **Documented it.** Follow-up prompts asked Claude Code to add this README, explain how the code was developed, and add instructions for using Git.
 
 ## Notes
 
