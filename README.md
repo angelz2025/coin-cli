@@ -2,6 +2,8 @@
 
 A small Node.js command-line script that fetches the top 5 cryptocurrencies by market cap from the [CoinGecko API](https://www.coingecko.com/en/api) and prints them in a table.
 
+prompt: create a node script(index.js) that fetches the top 5 crypto prices from the CoinGecko API and prints them in a clean table - name, current price, 24-hour change. keep the code clean and organized.
+
 ```
 Top 5 cryptocurrencies by market cap (USD)
 
