@@ -46,24 +46,24 @@ node index.js
 
 There's nothing to install.
 
-To change the currency or the number of coins shown, edit the constants at the top of `index.js`:
+To change the currency or the number of coins shown, edit the constants at the top of `src/config.js`:
 
 ```js
-const CURRENCY = 'usd';
-const LIMIT = 5;
+export const CURRENCY = 'usd';
+export const LIMIT = 5;
 ```
 
 ## How the code is organized
 
-`index.js` is split into small sections:
+The code is split into small ES modules:
 
-| Section    | What it does |
-|------------|--------------|
-| Config     | API address, currency, coin count and terminal color codes |
-| Data       | `fetchTopCoins()` calls the CoinGecko `/coins/markets` endpoint and keeps only the fields the table needs |
-| Formatting | `formatPrice()` and `formatChange()` turn raw numbers into display text |
-| Rendering  | `renderTable()` sizes each column to its contents and draws the table |
-| Main       | Runs everything and handles errors |
+| File            | What it does |
+|-----------------|--------------|
+| `index.js`      | Runs everything and handles errors |
+| `src/config.js` | Currency, coin count and terminal color codes |
+| `src/api.js`    | `fetchTopCoins()` calls the CoinGecko `/coins/markets` endpoint and keeps only the fields the table needs |
+| `src/format.js` | `formatPrice()` and `formatChange()` turn raw numbers into display text |
+| `src/table.js`  | `printTable()` sizes each column to its contents and prints the table |
 
 ## Working with Git and GitHub
 
@@ -159,9 +159,9 @@ This is how this repository was first published:
 
 ## How this was developed
 
-This project was written with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant for the terminal, using the Claude Opus 5.5 model.
+This project was written with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant for the terminal. The first version used the Claude Opus 5.5 model, and the later refactor used Claude Opus 5.6.
 
-### The prompt
+### The first prompt: create the script
 
 The script was created from this single prompt:
 
@@ -170,11 +170,27 @@ The script was created from this single prompt:
 ### What happened
 
 1. **Checked the setup.** Claude Code looked at the empty project folder and the installed Node.js version (18), and decided to use the built-in `fetch` so no packages were needed.
-2. **Wrote `index.js`.** It wrote the script in the sections described above, using CoinGecko's free `/coins/markets` endpoint sorted by market cap.
+2. **Wrote `index.js`.** It wrote the script as a single file, using CoinGecko's free `/coins/markets` endpoint sorted by market cap.
 3. **Tested it.** It ran `node index.js` against the live API to confirm the table printed correctly.
 4. **Fixed a problem found in testing.** The test run showed raw color codes (like `[32m`) in the output, because the output was being captured instead of shown in a terminal. Claude Code added a check so colors are only used in a real terminal, and also respects the `NO_COLOR` convention. It then ran the script again to confirm the output was clean.
 5. **Published it.** The code was committed and pushed to this GitHub repository. The first push failed with a GitHub sign-in error, which was fixed by setting up GitHub sign-in (see the Git guide above).
 6. **Documented it.** Follow-up prompts asked Claude Code to add this README, explain how the code was developed, and add instructions for using Git.
+
+### The second prompt: refactor into modules
+
+Once the script worked, a second prompt asked for a cleaner structure:
+
+> Refactor this for readability and maintainability. Split it into focused ES modules: an API module for the CoinGecko fetch, a format module for the price and change helpers, and a table module for the printing. Keep the output identical and don't add any dependencies.
+
+The prompt says how to split the code and sets two limits: the output can't change, and no packages can be added. That makes the result easy to check.
+
+### What changed
+
+1. **Split the code by job.** Fetching, formatting and table printing each moved into their own file in `src/`, so you can change one without reading the rest. `index.js` now only runs the steps and handles errors.
+2. **Added a shared config file.** Several modules need the currency and the terminal colors, so those settings live in `src/config.js` instead of being repeated.
+3. **Added `package.json`.** Its `"type": "module"` setting lets Node.js 18 use `import` and `export` in `.js` files. It lists no dependencies.
+4. **Simplified the table code.** Each column now supplies its own text and color, which replaced a special case for coloring the last column.
+5. **Checked that the output stayed the same.** Claude Code ran the old and new versions on the same sample data and compared the results byte for byte. The runs covered normal, missing and empty data, failed requests, and colors on and off. Everything matched, and the new version also ran correctly against the live API.
 
 ## Notes
 
