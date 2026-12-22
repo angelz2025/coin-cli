@@ -151,7 +151,7 @@ The script was created from this single prompt:
 2. **Wrote `index.js`.** It wrote the script in the sections described above, using CoinGecko's free `/coins/markets` endpoint sorted by market cap.
 3. **Tested it.** It ran `node index.js` against the live API to confirm the table printed correctly.
 4. **Fixed a problem found in testing.** The test run showed raw color codes (like `[32m`) in the output, because the output was being captured instead of shown in a terminal. Claude Code added a check so colors are only used in a real terminal, and also respects the `NO_COLOR` convention. It then ran the script again to confirm the output was clean.
-5. **Published it.** The code was committed and pushed to this GitHub repository. The first push failed with a GitHub sign-in error, which was fixed by using a personal access token. That's where the Git guide above comes from.
+5. **Published it.** The code was committed and pushed to this GitHub repository. The first push failed with a GitHub sign-in error, which was fixed by setting up GitHub sign-in (see the Git guide above).
 6. **Documented it.** Follow-up prompts asked Claude Code to add this README, explain how the code was developed, and add instructions for using Git.
 
 ## Notes
