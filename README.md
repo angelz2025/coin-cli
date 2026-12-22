@@ -63,6 +63,22 @@ const LIMIT = 5;
 
 A quick guide to getting the code, making changes and publishing them.
 
+### Quick update: push a change to GitHub
+
+Once the repository is set up, this is all you need after changing a feature or fixing something. Run these in the project folder:
+
+```bash
+git add .
+git commit -m "Describe what you changed"
+git push
+```
+
+- `git add .` stages every changed file in the folder.
+- `git commit -m "..."` saves those changes as a snapshot, with a short message describing them, for example `"Show top 10 coins instead of 5"`.
+- `git push` uploads the commit to GitHub.
+
+Run `git status` first if you want to check which files will be included.
+
 ### One-time setup
 
 1. Install Git. On a Mac, run `git --version`, and macOS will offer to install it if it's missing. On other systems, use [git-scm.com](https://git-scm.com/downloads).
