@@ -2,6 +2,15 @@
 
 A running log of work on coin-cli, newest session first.
 
+## 2026-12-22: Architecture docs
+
+**Goal:** draw the project's architecture and keep it up to date as the code changes.
+
+- Drew the architecture on a whiteboard, linked from `context/architecture.md`.
+- Added `context/architecture.md` with a Mermaid diagram. This is the main copy because it's versioned with the code. The whiteboard doesn't sync and is updated separately.
+- Added `CLAUDE.md`, which tells Claude Code to keep the architecture file, README, whiteboard and these notes current.
+- Checked the diagram's arrows against the imports in the code. No code changed.
+
 ## 2026-12-22: Refactor into ES modules
 
 **Goal:** make the code easier to read and maintain by splitting `index.js` into modules, with identical output and no new dependencies.
@@ -30,4 +39,4 @@ A running log of work on coin-cli, newest session first.
 
 ### Status
 
-Committed on the `refactor-es-modules` branch.
+The refactor was merged into `main` and pushed to GitHub.
